@@ -1,0 +1,29 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PresentationStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Presentation {
+  id           String             @id @default(uuid())
+  userId       String?
+  clientName   String?
+  meetingDate  DateTime?
+  title        String?
+  originalText String
+  speakerTone  String?
+  slidesData   Json?
+  status       PresentationStatus @default(PENDING)
+  isViewed     Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+}
